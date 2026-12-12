@@ -6,8 +6,13 @@ on:
       - main
   schedule:
     # Runs at the start of every hour. The cron syntax is specific to GitHub Actions.
-    - cron: '0 * * * *'
+    - cron: '12 * * * *'
   workflow_dispatch: # Allows manual triggering from the GitHub UI
+
+# 所有规则 workflow 共用同一 concurrency 组串行运行，避免并发 push 互相覆盖
+concurrency:
+  group: update-rules
+  cancel-in-progress: false
 
 jobs:
   deduplicate_and_remove_empty_lines:
@@ -39,9 +44,10 @@ jobs:
           # The 'awk '{print $0 "\n"}'' command ensures that every line output by curl
           # is followed by a newline character. This helps normalize lines, especially
           # if some source files might have lines not ending with a newline.
+          out_file=$(mktemp)
           {
             for url in "${SOURCE_URLS[@]}"; do
-              echo "Fetching from $url"
+              echo "Fetching from $url" >&2
               # -s: silent mode, -S: show error on silent, -f: fail fast on HTTP errors, -L: follow redirects.
               # --connect-timeout: max time for connection, --retry & --retry-delay: for transient network issues.
               curl --connect-timeout 15 --retry 3 --retry-delay 5 -sSfL "$url" | awk '{print $0 "\n"}'
@@ -59,11 +65,22 @@ jobs:
           # Filter out lines starting with specific keywords (e.g., IP-CIDR6, URL-REGEX).
           # Using a single grep -Ev with alternation ('|') is generally more efficient than multiple greps.
           grep -Ev '^(IP-CIDR6|URL-REGEX|PROCESS-NAME|USER-AGENT)' | \
+          # 只保留合法规则行，丢弃日志等非规则内容
+          grep -E '^(DOMAIN|DOMAIN-SUFFIX|DOMAIN-KEYWORD|IP-CIDR|IP-ASN),' | \
           # Sort the remaining lines alphabetically.
           sort | \
           # Remove duplicate lines.
-          uniq > Rule/Apple.list
+          uniq > "$out_file"
 
+          # 校验生成结果：条目数过少视为下载/处理异常，保留旧版不覆盖
+          new_count=$(wc -l < "$out_file")
+          old_count=0
+          if [ -f Rule/Apple.list ]; then old_count=$(wc -l < Rule/Apple.list); fi
+          if [ "$new_count" -lt 500 ] || [ "$new_count" -lt $((old_count / 2)) ]; then
+            echo "::error::Generated Rule/Apple.list has $new_count lines (old: $old_count), aborting to avoid truncating the list"
+            exit 1
+          fi
+          mv "$out_file" Rule/Apple.list
           echo "Domain list successfully generated at Rule/Apple.list"
           # Output the number of lines in the generated file for quick verification.
           echo "Number of lines in Rule/Apple.list: $(wc -l < Rule/Apple.list || echo '0 (file empty or not found)')"
@@ -91,14 +108,17 @@ jobs:
             git commit -m "Update Apple.list with latest domains"
             
             echo "Pushing changes to main branch..."
-            # Force push the changes to the main branch.
-            # IMPORTANT: Force pushing (--force) overwrites the history of the remote branch.
-            # This is generally acceptable if this workflow is the sole manager of 'Rule/Apple.list'
-            # on this branch and you want to ensure the automated update always succeeds by overwriting.
-            # For collaborative branches or if preserving history is critical, a regular push
-            # (e.g., 'git push origin HEAD:main') without --force is safer, though it might fail
-            # if there are divergent changes, requiring manual intervention or a different merge strategy.
-            git push origin HEAD:main --force
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::Failed to push after 3 attempts"
+                exit 1
+              fi
+              echo "::warning::Push failed (attempt $attempt/3), rebasing and retrying"
+              git pull --rebase origin main
+            done
             echo "Changes pushed successfully."
           else
             echo "No changes to commit to Rule/Apple.list."

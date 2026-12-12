@@ -4,8 +4,13 @@ on:
     branches:
       - main
   schedule:
-    - cron: '0 * * * *'
+    - cron: '5 * * * *'
   workflow_dispatch:
+
+# 所有规则 workflow 共用同一 concurrency 组串行运行，避免并发 push 互相覆盖
+concurrency:
+  group: update-rules
+  cancel-in-progress: false
 
 jobs:
   deduplicate_and_remove_empty_lines:
@@ -102,7 +107,17 @@ jobs:
         run: |
           if ! git diff --cached --quiet; then
             git commit -m "Auto Update OpenAI.list ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::Failed to push after 3 attempts"
+                exit 1
+              fi
+              echo "::warning::Push failed (attempt $attempt/3), rebasing and retrying"
+              git pull --rebase origin main
+            done
           else
             echo "No changes to commit"
           fi

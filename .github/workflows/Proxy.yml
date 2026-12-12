@@ -5,8 +5,13 @@ on:
     branches:
       - main
   schedule:
-    - cron: '0 * * * *'
+    - cron: '40 * * * *'
   workflow_dispatch:
+
+# 所有规则 workflow 共用同一 concurrency 组串行运行，避免并发 push 互相覆盖
+concurrency:
+  group: update-rules
+  cancel-in-progress: false
 
 jobs:
   deduplicate_and_remove_empty_lines:
@@ -29,17 +34,31 @@ jobs:
               echo "成功: $url"
             else
               echo "失败: $url"
+              echo "::error::Download failed, aborting to avoid truncating Rule/Proxy.list"
+              exit 1
             fi
             echo "" >> "$temp_file"
           done
+
+          out_file=$(mktemp)
 
           cat "$temp_file" |
             sed -E 's/#.*$//; s/\/\/.*$//; s/,no-resolve//g; s/ //g' |
             grep -v '^$' |
             grep -Ev '^(URL-REGEX|PROCESS-NAME|USER-AGENT)' |
-            sort -u > Rule/Proxy.list
+            sort -u > "$out_file"
 
           rm "$temp_file"
+          # 校验生成结果：条目数过少视为下载/处理异常，保留旧版不覆盖
+          new_count=$(wc -l < "$out_file")
+          old_count=0
+          if [ -f Rule/Proxy.list ]; then old_count=$(wc -l < Rule/Proxy.list); fi
+          if [ "$new_count" -lt 1000 ] || [ "$new_count" -lt $((old_count / 2)) ]; then
+            echo "::error::Generated Rule/Proxy.list has $new_count lines (old: $old_count), aborting to avoid truncating the list"
+            exit 1
+          fi
+          mv "$out_file" Rule/Proxy.list
+
 
       - name: Remove DOMAIN-KEYWORD rules
         run: |
@@ -60,7 +79,17 @@ jobs:
         run: |
           if ! git diff-index --quiet HEAD; then
             git commit -m "Auto Update Proxy.list"
-            git push origin HEAD:main --force
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::Failed to push after 3 attempts"
+                exit 1
+              fi
+              echo "::warning::Push failed (attempt $attempt/3), rebasing and retrying"
+              git pull --rebase origin main
+            done
           else
             echo "No changes to commit"
           fi

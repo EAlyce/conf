@@ -1,11 +1,17 @@
 name: Merge Crypto
+# 注意：本 workflow 只生成 Rule/CryptoDraft.list；Rule/Crypto.list 已停止更新，为旧版
 on:
   push:
     branches:
       - main
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '26 */6 * * *'
   workflow_dispatch:
+
+# 所有规则 workflow 共用同一 concurrency 组串行运行，避免并发 push 互相覆盖
+concurrency:
+  group: update-rules
+  cancel-in-progress: false
 
 jobs:
   deduplicate_and_remove_empty_lines:
@@ -25,12 +31,15 @@ jobs:
           PROCESSED_FILE=$(mktemp)
           FINAL_PROCESSED=$(mktemp)
           OUTPUT_FILE="Rule/CryptoDraft.list"
+          OUT_TMP=$(mktemp)
           
           download_and_process() {
             if curl -sSfL "$1" >> "$TEMP_FILE" 2>/dev/null; then
               echo "Successfully downloaded: $1"
             else
               echo "Failed to download: $1"
+              echo "::error::Download failed, aborting to avoid truncating Rule/CryptoDraft.list"
+              exit 1
             fi
           }
           
@@ -81,9 +90,19 @@ jobs:
             echo
             echo "# IP CIDR"
             grep '^IP-CIDR,' "$FINAL_PROCESSED" | sort | awk '!seen[$0]++'
-          } > "$OUTPUT_FILE"
+          } > "$OUT_TMP"
 
           rm -f "$TEMP_FILE" "$PROCESSED_FILE" "$FINAL_PROCESSED"
+          # 校验生成结果：条目数过少视为下载/处理异常，保留旧版不覆盖
+          new_count=$(wc -l < "$OUT_TMP")
+          old_count=0
+          if [ -f Rule/CryptoDraft.list ]; then old_count=$(wc -l < Rule/CryptoDraft.list); fi
+          if [ "$new_count" -lt 100 ] || [ "$new_count" -lt $((old_count / 2)) ]; then
+            echo "::error::Generated Rule/CryptoDraft.list has $new_count lines (old: $old_count), aborting to avoid truncating the list"
+            exit 1
+          fi
+          mv "$OUT_TMP" Rule/CryptoDraft.list
+
 
       - name: Remove DOMAIN-KEYWORD rules
         run: |
@@ -101,5 +120,15 @@ jobs:
           if ! git diff --quiet Rule/CryptoDraft.list; then
             git add Rule/CryptoDraft.list
             git commit -m "Update CryptoDraft.list [skip ci]"
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::Failed to push after 3 attempts"
+                exit 1
+              fi
+              echo "::warning::Push failed (attempt $attempt/3), rebasing and retrying"
+              git pull --rebase origin main
+            done
           fi

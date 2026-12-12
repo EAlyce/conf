@@ -5,7 +5,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: '0 * * * *'
+    - cron: '54 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ permissions:
 
 # 同一时间只允许一个实例运行，避免并发 push 冲突（不取消正在运行的任务）
 concurrency:
-  group: merge-cnip
+  group: update-rules
   cancel-in-progress: false
 
 jobs:
