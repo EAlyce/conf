@@ -285,9 +285,8 @@ cleanup_system() {
     apt autoremove -y
     apt autoclean
     
-    # Clean temporary files
-    rm -rf /tmp/*
-    rm -rf /var/tmp/*
+    # Clean temporary files older than 7 days only (avoid deleting other processes' files)
+    find /tmp /var/tmp -mindepth 1 -mtime +7 -exec rm -rf {} + 2>/dev/null || true
     
     print_success "System cleanup completed"
 }

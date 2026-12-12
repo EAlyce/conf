@@ -35,6 +35,11 @@ apt install -y git curl wget python3 python3-pip python3-venv \
 
 # 清理并创建目录
 info "准备项目目录..."
+if [ -d "$PROJECT_DIR" ]; then
+    echo "警告: 将删除已有目录 $PROJECT_DIR（含旧配置和会话）"
+    read -rp "确认删除？(y/N): " confirm
+    [[ "$confirm" =~ ^[Yy]$ ]] || error "已取消"
+fi
 rm -rf "$PROJECT_DIR"
 mkdir -p "$PROJECT_DIR"
 
@@ -62,7 +67,8 @@ fi
 # 获取用户输入
 info "请输入Telegram API信息..."
 read -rp "API ID: " api_id
-read -rp "API Hash: " api_hash
+read -rsp "API Hash: " api_hash
+echo
 
 # 验证输入
 [[ "$api_id" =~ ^[0-9]+$ ]] || error "API ID必须是数字"
@@ -160,6 +166,7 @@ sed -i "s/HASH_PLACEHOLDER/$api_hash/g" config.yml
 # 生成随机密钥
 RANDOM_KEY=$(openssl rand -hex 16 2>/dev/null || echo "pagermaid_$(date +%s)")
 sed -i "s/RANDOM_STRING_HERE/$RANDOM_KEY/g" config.yml
+chmod 600 config.yml
 
 info "配置文件已生成"
 

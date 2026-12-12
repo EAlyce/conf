@@ -51,7 +51,7 @@ cleanup_telebox() {
     
     # 4. 清理 TeleBox 相关的缓存和配置文件
     echo -e "${BLUE}清理缓存和配置文件...${NC}"
-    rm -rf "/tmp/telebox"* "$HOME/.telebox"* "$HOME/telebox"* 2>/dev/null || true
+    rm -rf "/tmp/telebox" "$HOME/.telebox" "$HOME/telebox" 2>/dev/null || true
     
     echo -e "${GREEN}清理完成！${NC}"
     sleep 1
