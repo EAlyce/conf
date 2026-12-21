@@ -15,6 +15,7 @@ permissions:
 concurrency:
   group: update-rules
   cancel-in-progress: false
+  queue: max
 
 jobs:
   merge_cnip:

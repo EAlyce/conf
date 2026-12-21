@@ -12,6 +12,7 @@ on:
 concurrency:
   group: update-rules
   cancel-in-progress: false
+  queue: max
 
 jobs:
   deduplicate_and_remove_empty_lines:
