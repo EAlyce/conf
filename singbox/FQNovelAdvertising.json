@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_keyword": [
+        "dig.bdurl",
+        "dig.zjurl",
+        "snssdk.com"
+      ]
+    },
+    {
+      "type": "logical",
+      "mode": "and",
+      "rules": [
+        {
+          "domain_keyword": [
+            "zijieapi"
+          ]
+        },
+        {
+          "domain_keyword": [
+            "ads"
+          ]
+        }
+      ]
+    }
+  ]
+}

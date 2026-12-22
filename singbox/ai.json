@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain": [
+        "ai.google.dev",
+        "alkalimakersuite-pa.clients6.google.com",
+        "makersuite.google.com"
+      ]
+    },
+    {
+      "domain_suffix": [
+        "aicode.googleapis.com",
+        "aistudio.google.com",
+        "anthropic.com",
+        "api.revenuecat.com",
+        "apis.google.com",
+        "apple-relay.fastly-edge.com",
+        "auth0.com",
+        "bard.google.com",
+        "challenges.cloudflare.com",
+        "chatgpt.com",
+        "claude.ai",
+        "claudeusercontent.com",
+        "client-api.arkoselabs.com",
+        "clients6.google.com",
+        "cp4.cloudflare.com",
+        "deepmind.com",
+        "deepmind.google",
+        "events.statsigapi.net",
+        "featuregates.org",
+        "firebaseinstallations.googleapis.com",
+        "gemini.google.com",
+        "generativeai.google",
+        "gspe1-ssl.ls.apple.com",
+        "guzzoni.apple.com",
+        "identrust.com",
+        "intercom.io",
+        "intercomcdn.com",
+        "oaistatic.com",
+        "oaiusercontent.com",
+        "openai.com",
+        "openaiapi-site.azureedge.net",
+        "pool.ntp.org",
+        "proactivebackend-pa.googleapis.com",
+        "sentry.io",
+        "smoot.apple.com",
+        "stripe.com"
+      ]
+    },
+    {
+      "domain_keyword": [
+        "apple-relay",
+        "colab",
+        "developerprofiles",
+        "generativelanguage",
+        "openai"
+      ]
+    },
+    {
+      "ip_cidr": [
+        "129.146.3.78/32"
+      ]
+    }
+  ]
+}

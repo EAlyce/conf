@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain": [
+        "shop.oracle.com",
+        "shop.oraclecloud.com"
+      ]
+    },
+    {
+      "domain_suffix": [
+        "addthis.com",
+        "addthis.com.edgekey.net",
+        "addthiscdn.com",
+        "addthisedge.com",
+        "ateam-oracle.com",
+        "atgsvcs.com",
+        "bkrtx.com",
+        "bluekai.com",
+        "bronto.com",
+        "custhelp.com",
+        "eloqua.com",
+        "eloquaeditors.com",
+        "eloquapreview.com",
+        "en25.com",
+        "java.com",
+        "java.net",
+        "responsys.net",
+        "rnengage.com",
+        "sun.com"
+      ]
+    },
+    {
+      "domain_keyword": [
+        "oracle"
+      ]
+    }
+  ]
+}

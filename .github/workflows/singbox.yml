@@ -1,0 +1,57 @@
+name: Build sing-box SRS
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Rule/*.list'
+      - 'singbox/build_srs.py'
+      - '.github/workflows/singbox.yml'
+  schedule:
+    # 每小时 :58 运行，排在各 Rule 合并 workflow 之后
+    - cron: '58 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 与所有规则 workflow 共用同一 concurrency 组串行运行，避免并发 push 互相覆盖
+concurrency:
+  group: update-rules
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  build_srs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install sing-box
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download --repo SagerNet/sing-box \
+            --pattern 'sing-box-*-linux-amd64.tar.gz' --dir /tmp/sing-box-dl
+          tar -xzf /tmp/sing-box-dl/sing-box-*-linux-amd64.tar.gz -C /tmp/sing-box-dl
+          install -m 0755 /tmp/sing-box-dl/sing-box-*/sing-box /usr/local/bin/sing-box
+          sing-box version
+
+      - name: Convert Rule/*.list to singbox/*.srs
+        run: python3 singbox/build_srs.py Rule singbox
+
+      - name: Commit changes
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- singbox; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add singbox
+          git commit -m "chore: update sing-box SRS rule-sets"
+          git push
