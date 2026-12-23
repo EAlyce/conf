@@ -54,6 +54,7 @@ DOMAIN,cdn.workos.com
 DOMAIN,challenges.cloudflare.com
 DOMAIN,chat.openai.com.cdn.cloudflare.net
 DOMAIN,claude.site
+DOMAIN,clawhub.com
 DOMAIN,client-api.arkoselabs.com
 DOMAIN,client-telemetry.us-east-1.amazonaws.com
 DOMAIN,cloud.zed.dev
@@ -136,6 +137,7 @@ DOMAIN,production-copilot-host-westus.webpubsub.azure.com
 DOMAIN,production-copilot-host-westus3.webpubsub.azure.com
 DOMAIN,production-copilot-host.webpubsub.azure.com
 DOMAIN,production-openaicom-storage.azureedge.net
+DOMAIN,prompt-to-audio.lovable.app
 DOMAIN,q-developer-integration.us-east-1.api.aws
 DOMAIN,robinfrontend-pa.googleapis.com
 DOMAIN,rum.browser-intake-datadoghq.com
@@ -165,6 +167,7 @@ DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN,workos.imgix.net
 DOMAIN,www.bing.com
+DOMAIN,www.clawhub.com
 DOMAIN-SUFFIX,302.ai
 DOMAIN-SUFFIX,abtestvm-sg.bytedance.com
 DOMAIN-SUFFIX,agentclientprotocol.com
@@ -180,6 +183,7 @@ DOMAIN-SUFFIX,aidemos.meta.com
 DOMAIN-SUFFIX,aihubmix.com
 DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
 DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN-SUFFIX,aiva.ai
 DOMAIN-SUFFIX,algolia.net
 DOMAIN-SUFFIX,ampcode.com
 DOMAIN-SUFFIX,ampworkers.com
@@ -206,6 +210,7 @@ DOMAIN-SUFFIX,aws.dev
 DOMAIN-SUFFIX,awsapps.com
 DOMAIN-SUFFIX,awsstatic.com
 DOMAIN-SUFFIX,bard.google.com
+DOMAIN-SUFFIX,beatoven.ai
 DOMAIN-SUFFIX,bfl.ai
 DOMAIN-SUFFIX,bolt.new
 DOMAIN-SUFFIX,bytegate-sg.byteintlapi.com
@@ -295,6 +300,7 @@ DOMAIN-SUFFIX,eigent.ai
 DOMAIN-SUFFIX,elevenlabs.com
 DOMAIN-SUFFIX,elevenlabs.io
 DOMAIN-SUFFIX,elevenlabsusercontent.com
+DOMAIN-SUFFIX,elevenmusic.io
 DOMAIN-SUFFIX,envato-static.com
 DOMAIN-SUFFIX,envato.com
 DOMAIN-SUFFIX,envatousercontent.com
@@ -313,6 +319,7 @@ DOMAIN-SUFFIX,fish.audio
 DOMAIN-SUFFIX,flova.ai
 DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,flow.google.com
+DOMAIN-SUFFIX,flowmusic.app
 DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,gamma.app
 DOMAIN-SUFFIX,gateway.ai.cloudflare.com
@@ -339,6 +346,8 @@ DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com
 DOMAIN-SUFFIX,guzzoni.apple.com
 DOMAIN-SUFFIX,h2o.ai
 DOMAIN-SUFFIX,hailuoai.video
+DOMAIN-SUFFIX,happyhorse.com
+DOMAIN-SUFFIX,happywan.com
 DOMAIN-SUFFIX,hermes-agent.nousresearch.com
 DOMAIN-SUFFIX,heygen.ai
 DOMAIN-SUFFIX,heygen.com
@@ -380,6 +389,8 @@ DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,llamameta.net
 DOMAIN-SUFFIX,lmarena.ai
 DOMAIN-SUFFIX,lmstudio.ai
+DOMAIN-SUFFIX,loudly.com
+DOMAIN-SUFFIX,loudme.ai
 DOMAIN-SUFFIX,lovable.app
 DOMAIN-SUFFIX,lovable.dev
 DOMAIN-SUFFIX,lovableproject.com
@@ -388,6 +399,7 @@ DOMAIN-SUFFIX,lpsnmedia.net
 DOMAIN-SUFFIX,ltx.io
 DOMAIN-SUFFIX,ltx.studio
 DOMAIN-SUFFIX,lumalabs.ai
+DOMAIN-SUFFIX,magnific.ai
 DOMAIN-SUFFIX,magnific.com
 DOMAIN-SUFFIX,makersuite.google.com
 DOMAIN-SUFFIX,manus.im
@@ -406,8 +418,10 @@ DOMAIN-SUFFIX,modelcontextprotocol.net
 DOMAIN-SUFFIX,modelcontextprotocol.org
 DOMAIN-SUFFIX,moonshot.ai
 DOMAIN-SUFFIX,mozilla.ai
+DOMAIN-SUFFIX,mureka.ai
 DOMAIN-SUFFIX,murf.ai
 DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,musicgpt.com
 DOMAIN-SUFFIX,muthos.com
 DOMAIN-SUFFIX,noiz.ai
 DOMAIN-SUFFIX,notebook.google
@@ -415,6 +429,7 @@ DOMAIN-SUFFIX,notebook.google.com
 DOMAIN-SUFFIX,notebooklm.google
 DOMAIN-SUFFIX,notebooklm.google.com
 DOMAIN-SUFFIX,notegpt.io
+DOMAIN-SUFFIX,notegpt.jp
 DOMAIN-SUFFIX,nousresearch.com
 DOMAIN-SUFFIX,novelai.net
 DOMAIN-SUFFIX,novita.ai
@@ -454,6 +469,7 @@ DOMAIN-SUFFIX,poecdn.net
 DOMAIN-SUFFIX,pool.ntp.org
 DOMAIN-SUFFIX,pplx.ai
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+DOMAIN-SUFFIX,producer.ai
 DOMAIN-SUFFIX,q.eu-central-1.amazonaws.com
 DOMAIN-SUFFIX,q.us-east-1.amazonaws.com
 DOMAIN-SUFFIX,qoder.com
@@ -470,6 +486,7 @@ DOMAIN-SUFFIX,replicateassets.com
 DOMAIN-SUFFIX,replit.app
 DOMAIN-SUFFIX,replit.com
 DOMAIN-SUFFIX,replit.dev
+DOMAIN-SUFFIX,riffusion.com
 DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
 DOMAIN-SUFFIX,runway.com
 DOMAIN-SUFFIX,runwayml.com
@@ -483,7 +500,9 @@ DOMAIN-SUFFIX,sider.ai
 DOMAIN-SUFFIX,sillylittleguy.org
 DOMAIN-SUFFIX,skyreels.ai
 DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN-SUFFIX,sonauto.ai
 DOMAIN-SUFFIX,sora.com
+DOMAIN-SUFFIX,soundraw.io
 DOMAIN-SUFFIX,sourcegraph.com
 DOMAIN-SUFFIX,spacexsi.com
 DOMAIN-SUFFIX,speechify.ai
@@ -491,6 +510,7 @@ DOMAIN-SUFFIX,speechify.com
 DOMAIN-SUFFIX,spicywriter.com
 DOMAIN-SUFFIX,sso.amazonaws.com
 DOMAIN-SUFFIX,stability.ai
+DOMAIN-SUFFIX,stableaudio.com
 DOMAIN-SUFFIX,starling.zijieapi.com
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,stitch.withgoogle.com
@@ -511,10 +531,13 @@ DOMAIN-SUFFIX,topview.ai
 DOMAIN-SUFFIX,topviewai.app
 DOMAIN-SUFFIX,trae-api-sg.mchost.guru
 DOMAIN-SUFFIX,trae.ai
+DOMAIN-SUFFIX,treblo.com
 DOMAIN-SUFFIX,tripo3d.ai
 DOMAIN-SUFFIX,tron-sg.bytelemon.com
 DOMAIN-SUFFIX,tts.speech.azure.us
 DOMAIN-SUFFIX,tts.speech.microsoft.com
+DOMAIN-SUFFIX,tunee.ai
+DOMAIN-SUFFIX,tunee.net
 DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-SUFFIX,typecast.ai
 DOMAIN-SUFFIX,typesafe.ai
