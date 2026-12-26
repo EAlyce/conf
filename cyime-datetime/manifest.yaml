@@ -1,0 +1,19 @@
+id: com.ar.cyime.plugin.datetime
+name: 当前时间
+icon: "icon.png"
+description: 点键盘菜单里的「当前时间」，选一种格式把年月日时分发到输入框。宿主沙箱没有时钟接口，时间取自百度服务器响应头（北京时间），需要联网。
+version: 1.2.1
+type: tool
+activation: multi
+entry: main.lua
+minHostVersion: 1.16.0
+toolbarButtons:
+  - id: com.ar.cyime.plugin.datetime:open
+    label: 当前时间
+    action: open_panel
+network:
+  hosts:
+    - www.baidu.com
+capabilities:
+  tool:
+    display: passive
