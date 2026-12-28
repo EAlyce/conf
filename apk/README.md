@@ -1,6 +1,6 @@
 # FCM Fix 自定义版
 
-`FCMFix-1.20-ar_202612290317.apk`，包名 `com.github.kr328.simplefcmfix`，版本 1.20-ar（versionCode 10020）。
+`FCMFix-1.21-ar_202612290322.apk`，包名 `com.github.kr328.simplefcmfix`，版本 1.21-ar（versionCode 10021）。
 
 ## 上游来源
 
@@ -21,9 +21,9 @@
 4. 自启动状态变化时重新断言勾选包的免墓碑名单与电池白名单（只读监听，不改自启动）。
 5. 未安装的包自动跳过。
 6. 全部应用列表每行带勾选框，勾选即加入守卫名单，取消即移出。
-7. 版本号 1.20-ar，versionCode 10020。
-8. 新增「微信探活」开关：开启后前台服务维持到 long.weixin.qq.com:80 的 TCP 连接，SO_KEEPALIVE 探活空闲 1 秒、间隔 1 秒、次数 10，断线自动重连（退避上限 30 秒），开机/更新后按开关状态自动恢复；不建 TUN、不代理。
-9. 探活状态显示：主界面与通知显示已连接/重连中/已停止、目标地址端口、已连接时长、重连次数、最近断开原因；历史记录每条显示守护应用包名。
+7. 版本号 1.21-ar，versionCode 10021。
+8. 新增「微信探活」开关：开启后前台服务同时维持 12 条到微信服务器的 TCP 连接（long/short/extshort/szlong/szshort/shlong/shshort/minorlong/minorshort.weixin.qq.com 与 longcloud/shortcloud.weixin.com），SO_KEEPALIVE 探活空闲 1 秒、间隔 1 秒、次数 10，断线自动重连（退避上限 30 秒），开机/更新后按开关状态自动恢复；不建 TUN、不代理。
+9. 探活状态显示：主界面逐条显示 12 个目标的已连接/重连中、已连接时长、重连次数，通知显示汇总已连接 x/12；历史记录每条显示守护应用包名。
 10. minSdk 33 不变。
 11. 修正主界面「启用服务」说明文案：守护 GMS 与勾选应用，加入免墓碑名单与电池优化白名单；删除已失效的自启动开关文案。
 
