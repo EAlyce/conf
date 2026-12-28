@@ -52,4 +52,4 @@ for p in com.tencent.mm li.songe.gkd; do
 done
 ```
 
-预期：四个包都在 deviceidle `user` 白名单与免墓碑名单中，三个自定义包自启动均为 `MIUIOP(10008): allow`。
+预期：GMS 与勾选包都在 deviceidle `user` 白名单与免墓碑名单中；自启动不被本应用修改。
