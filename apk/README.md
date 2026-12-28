@@ -35,7 +35,7 @@
 
 ```sh
 cur=$(settings get system MILLET_NO_RESTRICT_APP)
-new=$(echo "$cur" | tr ',' '\n' | sed 's/^ *//' | grep -v -E '^(com.google.android.gms|com.tencent.mm|io.nekohasekai.sfa|li.songe.gkd)$' | paste -sd, -)
+new=$(echo "$cur" | tr ',' '\n' | sed 's/^ *//' | grep -v -E '^(com.google.android.gms|com.tencent.mm|li.songe.gkd)$' | paste -sd, -)
 settings put system MILLET_NO_RESTRICT_APP "$new"
 sleep 3
 settings get system MILLET_NO_RESTRICT_APP
@@ -45,9 +45,9 @@ settings get system MILLET_NO_RESTRICT_APP
 4. 完整生效情况检查：
 
 ```sh
-cmd deviceidle whitelist | grep -E 'com.google.android.gms|com.tencent.mm|io.nekohasekai.sfa|li.songe.gkd'
+cmd deviceidle whitelist | grep -E 'com.google.android.gms|com.tencent.mm|li.songe.gkd'
 settings get system MILLET_NO_RESTRICT_APP
-for p in com.tencent.mm io.nekohasekai.sfa li.songe.gkd; do
+for p in com.tencent.mm li.songe.gkd; do
   echo "$p $(cmd appops get "$p" 10008 | head -1)"
 done
 ```
