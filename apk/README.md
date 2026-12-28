@@ -1,13 +1,13 @@
 # FCM Fix 自定义版
 
-`FCMFix-1.19-ar_202612290313.apk`，包名 `com.github.kr328.simplefcmfix`，版本 1.19-ar（versionCode 10019）。
+`FCMFix-1.19-ar_202612290314.apk`，包名 `com.github.kr328.simplefcmfix`，版本 1.19-ar（versionCode 10019）。
 
 ## 上游来源
 
 - 上游项目：[Kr328/SimpleFCMFix](https://github.com/Kr328/SimpleFCMFix)
 - 基于上游提交 `2b0fed8`（Feature: add game allowlist，上游版本 1.15）
 - 许可证：MIT，见上游仓库 LICENSE
-- 作用：通过 Shizuku 守卫澎湃OS（HyperOS）免墓碑名单 `MILLET_NO_RESTRICT_APP`，防止 PowerKeeper 重建名单时把 GMS 冲掉导致 FCM 推送被冻结；同时为 Play 商店安装的应用自动允许自启动。
+- 作用：通过 Shizuku 守卫澎湃OS（HyperOS）免墓碑名单 `MILLET_NO_RESTRICT_APP`，防止 PowerKeeper 重建名单时把 GMS 冲掉导致 FCM 推送被冻结；不设置任何应用的自启动。
 
 ## 改动情况
 
@@ -16,9 +16,9 @@
 具体改动（`Applier.java` 的 `applyCustomPackages` 读取勾选名单）：
 
 1. 免墓碑名单：勾选的包与 GMS 一起写入 `MILLET_NO_RESTRICT_APP`，名单被 PowerKeeper 重建冲掉后，事件监听约 1 秒内自动补回；另有 10 分钟看门狗兜底。
-2. 自启动：勾选的包自动设置 AppOps 10008 为 allow，不看安装来源。
+2. 自启动：不设置。勾选包与 Play 商店 FCM 应用都不写 AppOps 自启动；仅清除 stopped 状态（unstop），使被强停的应用能接收推送。
 3. 电池优化白名单：勾选的包自动加入 deviceidle 白名单（已在名单中时跳过）。
-4. 自启动状态变化时也会重新断言勾选包的自启动与电池白名单。
+4. 自启动状态变化时重新断言勾选包的免墓碑名单与电池白名单（只读监听，不改自启动）。
 5. 未安装的包自动跳过。
 6. 全部应用列表每行带勾选框，勾选即加入守卫名单，取消即移出。
 7. 版本号 1.19-ar，versionCode 10019。
@@ -26,11 +26,11 @@
 9. 探活状态显示：主界面与通知显示已连接/重连中/已停止、目标地址端口、已连接时长、重连次数、最近断开原因；历史记录每条显示守护应用包名。
 10. minSdk 33 不变。
 
-签名为自签密钥，与上游原版签名不同：**安装前必须先卸载原版 FCM Fix**，不能直接覆盖安装。装好后授权 Shizuku，打开「启用服务」与「自动配置允许自启动」两个开关。
+签名为自签密钥，与上游原版签名不同：**安装前必须先卸载原版 FCM Fix**，不能直接覆盖安装。装好后授权 Shizuku，打开「启用服务」开关，并在「全部应用」勾选要守护的应用（默认全不勾）。
 
 ## 测试方法
 
-1. 安装本 APK，授权 Shizuku，两个开关打开，确认 Shizuku 状态显示 UserService 已就绪。
+1. 安装本 APK，授权 Shizuku，打开启用服务并勾选要守护的应用，确认 Shizuku 状态显示 UserService 已就绪。
 2. 在 Shizuku 终端（uid 2000）故意把勾选的包从免墓碑名单删掉：
 
 ```sh
