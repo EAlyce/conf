@@ -79,3 +79,9 @@
   ```
   https://github.com/EAlyce/conf/raw/refs/heads/main/Rule/cnip.list
   ```
+
+- 🛡️ **HageziPro**
+  HaGeZi Multi PRO 广告/追踪/恶意域名拦截（domain behavior，text 格式，每 6 小时自动同步官方 wildcard/pro.txt）
+  ```
+  https://raw.githubusercontent.com/EAlyce/conf/main/Rule/HageziPro.list
+  ```
